@@ -101,6 +101,7 @@ signal-desktop
 slurp
 spice
 spice-gtk
+sshfs
 starship
 stow
 sudo

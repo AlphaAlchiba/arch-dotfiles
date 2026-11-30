@@ -179,6 +179,7 @@ alias g='gemini'
 alias oc='opencode'
 # Reload this file in the current shell (picks up edits without a new terminal)
 alias reload='source ~/.zshrc'
+alias r='source ~/.zshrc'
 
 # --- 4e. Quick Ask (opencode) ---
 # `?? <question>` asks opencode and renders the answer as markdown.

@@ -142,7 +142,13 @@ do
   vim.o.hidden = true
 
   -- Auto-reload files changed on disk (e.g. by opencode in another tmux pane).
-  -- checktime (see autocmd below) skips buffers with unsaved local changes.
+  -- On Neovim 0.13+ this is the default and is driven by OS filewatchers
+  -- (uv_fs_event_t), so reloads happen immediately instead of only on
+  -- FocusGained/:checktime. Set explicitly to document intent and survive
+  -- default changes. Buffers with unsaved local changes are never clobbered.
+  -- NOTE: inotify does not fire for changes made on the remote side of an
+  -- sshfs mount; if stale buffers show up there, re-add a FocusGained-only
+  -- :checktime autocmd.
   vim.o.autoread = true
 
   -- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
@@ -277,15 +283,11 @@ do
     callback = function() vim.hl.on_yank() end,
   })
 
-  -- Reload buffers when files change on disk (e.g. opencode editing in another pane).
-  -- checktime only reloads buffers without unsaved local changes, so no data loss risk.
-  vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold', 'CursorHoldI' }, {
-    desc = 'Check for file changes on disk',
-    group = vim.api.nvim_create_augroup('kickstart-checktime', { clear = true }),
-    callback = function()
-      vim.cmd.checktime()
-    end,
-  })
+  -- NOTE: the old 'kickstart-checktime' autocmd (FocusGained/BufEnter/
+  -- CursorHold -> :checktime) was removed for Neovim 0.13: 'autoread' now uses
+  -- OS filewatchers and reloads immediately (see the 'autoread' option in
+  -- SECTION 1). Re-add a FocusGained-only :checktime if editing over sshfs,
+  -- where inotify events never arrive.
 end
 
 -- ============================================================

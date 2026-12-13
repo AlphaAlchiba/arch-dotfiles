@@ -388,6 +388,14 @@ The tmux status bar uses a workaround for showing both session info and nvim's s
 - `tpipeline_preservebg = 1` prevents tpipeline from overriding lualine's custom background
 - Both tmux and lualine use `bg=#24243a` for visual continuity
 - Pane borders use `fg=colour234` to blend into the background
+- **Temporary fork (Neovim 0.13):** upstream `vim-tpipeline` throws
+  `E5108 ... Invalid 'fillchar': expected one single-width character` on every
+  statusline update, because 0.13 validates the `fillchar` passed to
+  `nvim_eval_statusline()` and tpipeline's default (`\x1f`) renders two cells.
+  Until [vimpostor/vim-tpipeline#81](https://github.com/vimpostor/vim-tpipeline/pull/81)
+  merges, `config/nvim/lua/custom/plugins/vim-tpipeline.lua` tracks the author's
+  fork branch `fix-nvim-0.13-fillchar` (commit pinned in `nvim-pack-lock.json`).
+  Revert to upstream once merged — steps are in the comment at the top of that file.
 
 ### vim-tmux-navigator Integration
 

@@ -225,8 +225,9 @@
       "src": "https://github.com/christoomey/vim-tmux-navigator"
     },
     "vim-tpipeline": {
-      "rev": "9c1fc6a9aed96a6ff5f5cb0420e3760e95dfb1c1",
-      "src": "https://github.com/vimpostor/vim-tpipeline"
+      "rev": "35df89424f25fbd32b6e2ff23b983cca553e14c6",
+      "src": "https://github.com/tun43p/vim-tpipeline",
+      "version": "'fix-nvim-0.13-fillchar'"
     },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",

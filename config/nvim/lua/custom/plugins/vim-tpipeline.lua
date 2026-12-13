@@ -20,8 +20,14 @@ vim.pack.add {
 }
 
 vim.opt.termguicolors = true
-vim.opt.laststatus = 0
-vim.opt.cmdheight = 0
+
+-- Only hide nvim's own statusline/cmdline when tpipeline will actually pipe it
+-- into tmux. Outside tmux (or in a GUI) tpipeline's plugin guard bails out, so
+-- laststatus=0 would leave no statusline at all — keep nvim's normal one there.
+if vim.env.TMUX and vim.env.TMUX ~= '' and #vim.api.nvim_list_uis() > 0 then
+  vim.opt.laststatus = 0
+  vim.opt.cmdheight = 0
+end
 
 -- Don't clear vimbridge on FocusLost — keep last nvim status visible when switching panes
 vim.g.tpipeline_focuslost = 0

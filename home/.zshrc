@@ -325,12 +325,12 @@ export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git/*"'
 # Keep the Catppuccin colors from the FZF_DEFAULT_OPTS above; add layout flags
 export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS --height 40% --layout=reverse --border"
 
-# Tmux session switcher (fzf): tms
+# Tmux session switcher (fzf): stm
 #   - Lists all tmux sessions via fzf for selection
 #   - Inside tmux: switches to selected session
 #   - Outside tmux: attaches to selected session
 #   - If no sessions exist, creates a new one
-tms() {
+stm() {
   if ! tmux has-session 2>/dev/null; then
     echo "No tmux sessions found. Creating a new session..."
     tmux new-session
@@ -348,11 +348,11 @@ tms() {
   fi
 }
 
-# Create a new tmux session: tmn [name]
+# Create a new tmux session: ntm [name]
 #   - If no name given, prompts for one
 #   - If inside tmux, creates and switches to the new session
 #   - If outside tmux, creates and attaches to the new session
-tmn() {
+ntm() {
   local name="${1:-}"
   if [[ -z "$name" ]]; then
     echo -n "Session name: "
@@ -374,12 +374,12 @@ tmn() {
   fi
 }
 
-# Kill a tmux session (fzf): tmk
+# Kill a tmux session (fzf): ktm
 #   - Lists sessions with window count, attach state and creation time
 #   - Preview shows the session's windows and its active pane
 #   - Asks for confirmation before killing
 #   - If the current session is selected, switches to another session first
-tmk() {
+ktm() {
   if ! tmux has-session 2>/dev/null; then
     echo "No tmux sessions found."
     return 1
